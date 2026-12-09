@@ -1,0 +1,807 @@
+<!doctype html>
+<!-- LP "500 Moldes de Apliques em Pasta Americana" (slug pasta-americana). PT-BR, mobile primeiro, Meta Ads.
+     Montada em 09/12/2026 pelo Webdesigner, com a mecânica da LP de móveis de alvenaria (funis/moveis-alvenaria): preço num lugar só,
+     botões com UTMs, back redirect para /promo, seletor pay.wiapy.com, UTMify (repasse de UTMs) e o lugar do script da Cashflow no <head>.
+     Visual puxado das fichas do entregável: creme, rosa-pink, amarelo-manteiga, verde-claro, Fredoka + Nunito.
+     Ordem: faixa > topo > pra você que > benefícios (+ mesa da festa) > faixa CTA > como funciona (3 quadros) > o que você recebe
+     (lista, 2 páginas, 7 categorias, carrossel) > 3 bônus > planos (17,90 e 27,90) > garantia > FAQ > preço final.
+     Imagens: páginas REAIS dos pilotos (img/paginas, img/zoom) e cenas do ChatGPT (hero, festa, passos, categorias, bônus).
+     Regerar: node _geracao/imagens.cjs  ·  capas dos bônus: node _geracao/bonus-sem-fundo.cjs
+     Copy: equipe/publico/pasta-americana/ESTUDO.md (seções 4, 5, 11 e 12) e entregaveis/pasta-americana/copy/BASE-COPY-2026-12-06.md.
+     Nenhum nome de personagem de marca na página. Depoimentos: NÃO há prints reais; a seção fica de fora até o Heitor mandar. -->
+<html lang="pt-BR">
+<head>
+<!-- TROCAR-CASHFLOW: colar aqui o script de rastreio da Cashflow da oferta (ele traz o pixel da Meta) -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- ============================================================
+     O QUE MUDAR (tudo aqui em cima)
+       1. PREÇOS      -> window.PRECO (básico) e window.PRECO_COMPLETO (completo)
+       2. CHECKOUTS   -> window.CHECKOUT_URL (básico) e window.CHECKOUT_COMPLETO (completo). Enquanto não for https://, o botão avisa.
+       3. PIXEL META  -> window.PIXEL_META_ID (vazio: o pixel vai pela Cashflow, regra da casa; não ligar aqui para não dobrar)
+       4. UTMIFY      -> window.UTMIFY_ID (vazio: só o repasse de UTMs)
+       5. SAÍDA       -> window.LINK_SAIDA (back redirect). Vai para /promo, cujo botão é o checkout de R$ 9,90
+       6. FAIXA       -> o texto de urgência do topo (procure "faixa-topo")
+     ============================================================ -->
+<script>
+  window.PRECO = '17,90';
+  window.PRECO_COMPLETO = '27,90';
+  window.CHECKOUT_URL = 'TROCAR-CHECKOUT-BASICO';         // plano básico R$ 17,90 (Wiapy, com os 3 bumps)
+  window.CHECKOUT_COMPLETO = 'TROCAR-CHECKOUT-COMPLETO';  // plano completo R$ 27,90 (Wiapy, já com os 3 bônus)
+  window.PIXEL_META_ID = '';
+  window.UTMIFY_ID = '';
+  window.LINK_SAIDA = '/promo';   // back redirect: página de saída com o R$ 9,90
+</script>
+
+<!-- Pixel da Meta (só liga se tiver ID aqui; a regra da casa é ir pela Cashflow) -->
+<script>
+  if (window.PIXEL_META_ID) {
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+    document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', window.PIXEL_META_ID);
+    fbq('track', 'PageView');
+  }
+</script>
+<!-- UTMify: o pixel só liga com ID; o repasse de UTMs liga sempre -->
+<script>
+  if (window.UTMIFY_ID) {
+    window.pixelId = window.UTMIFY_ID;
+    var a = document.createElement('script'); a.async = true; a.defer = true;
+    a.src = 'https://cdn.utmify.com.br/scripts/pixel/pixel.js'; document.head.appendChild(a);
+  }
+  var u = document.createElement('script'); u.async = true; u.defer = true;
+  u.src = 'https://cdn.utmify.com.br/scripts/utms/latest.js';
+  u.setAttribute('data-utmify-prevent-xcod-sck', ''); u.setAttribute('data-utmify-prevent-subids', '');
+  document.head.appendChild(u);
+</script>
+
+<title>+500 Moldes de Apliques em Pasta Americana</title>
+<meta name="description" content="+500 moldes de apliques em pasta americana para imprimir: 51 temas de festa, cada molde em tamanho bolo e docinho, com as peças, as cores e a montagem. Sem cortador e sem saber desenhar.">
+<meta name="theme-color" content="#D81B60">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="+500 Moldes de Apliques em Pasta Americana">
+<meta property="og:description" content="Imprima, ponha em cima da pasta e risque com um palito. 51 temas de festa.">
+<meta property="og:image" content="img/og.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2228%22 fill=%22%23D81B60%22/%3E%3Ccircle cx=%2232%22 cy=%2234%22 r=%2214%22 fill=%22%23FFE38A%22/%3E%3Ccircle cx=%2227%22 cy=%2232%22 r=%222.5%22 fill=%22%233B2330%22/%3E%3Ccircle cx=%2237%22 cy=%2232%22 r=%222.5%22 fill=%22%233B2330%22/%3E%3C/svg%3E">
+<link rel="preload" as="font" type="font/woff2" href="fonts/fredoka-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/nunito-latin.woff2" crossorigin>
+<link rel="preload" as="image" href="img/hero.webp">
+
+<!-- back redirect + botões de compra -->
+<script>
+  window.__indoParaCheckout = false;
+  (function () {
+    if (!window.LINK_SAIDA) return;
+    var url = window.LINK_SAIDA.trim() + (window.LINK_SAIDA.indexOf('?') > 0 ? '&' : '?') + document.location.search.replace('?', '');
+    history.pushState({}, '', location.href);
+    history.pushState({}, '', location.href);
+    history.pushState({}, '', location.href);
+    window.addEventListener('popstate', function () {
+      if (window.__indoParaCheckout) return;
+      setTimeout(function () { location.href = url; }, 1);
+    });
+  })();
+
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('[data-preco]').forEach(function (el) { el.textContent = window.PRECO; });
+    document.querySelectorAll('[data-preco-completo]').forEach(function (el) { el.textContent = window.PRECO_COMPLETO; });
+
+    // faixa do topo: data de hoje
+    var d = new Date(), dd = function (n) { return String(n).padStart(2, '0'); };
+    document.querySelectorAll('[data-hoje]').forEach(function (el) { el.textContent = dd(d.getDate()) + '/' + dd(d.getMonth() + 1) + '/' + d.getFullYear(); });
+
+    // botões de compra: link do plano + UTMs da URL
+    var q = new URLSearchParams(location.search);
+    var comUtm = function (link) { if (/^https?:/.test(link)) { var u = new URL(link); q.forEach(function (v, k) { if (!u.searchParams.has(k)) u.searchParams.set(k, v); }); link = u.toString(); } return link; };
+    document.querySelectorAll('.ir-checkout').forEach(function (a) {
+      var link = a.getAttribute('data-plano') === 'completo' ? window.CHECKOUT_COMPLETO : window.CHECKOUT_URL;
+      a.setAttribute('href', /^https?:/.test(link) ? comUtm(link) : '#planos');
+      a.addEventListener('click', function (e) {
+        if (!/^https?:/.test(link)) { e.preventDefault(); alert('Link de checkout ainda não configurado (topo do index.html).'); return; }
+        window.__indoParaCheckout = true;
+        if (window.fbq) fbq('track', 'InitiateCheckout');
+      });
+    });
+    // ESTE SELETOR ANDA JUNTO COM O GATEWAY (Wiapy). Trocou de gateway, troca aqui.
+    document.querySelectorAll('a[href*="pay.wiapy.com"]').forEach(function (a) {
+      a.addEventListener('click', function () { window.__indoParaCheckout = true; });
+    });
+    // âncoras internas por scroll programático (não mexem no histórico)
+    document.querySelectorAll('.ir-ancora').forEach(function (b) {
+      b.addEventListener('click', function (e) {
+        e.preventDefault();
+        var alvo = document.getElementById((b.getAttribute('href') || '#planos').slice(1));
+        if (alvo) alvo.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+  });
+</script>
+
+<style>
+@font-face{font-family:'Fredoka';font-style:normal;font-weight:300 700;font-display:swap;src:url(fonts/fredoka-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Fredoka';font-style:normal;font-weight:300 700;font-display:swap;src:url(fonts/fredoka-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Nunito';font-style:normal;font-weight:400 900;font-display:swap;src:url(fonts/nunito-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Nunito';font-style:normal;font-weight:400 900;font-display:swap;src:url(fonts/nunito-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+/* ============================================================
+   IDENTIDADE: a mesma das fichas do entregável. Papel creme com bolinhas de confeito, rosa-pink nos títulos,
+   amarelo-manteiga e verde-claro nos destaques, botão de compra verde. Fredoka (gordinha) nos títulos, Nunito no texto.
+   ============================================================ */
+:root{
+  --rosa:#D81B60;--rosa-esc:#A3124A;--rosa-cl:#FCE4EE;--rosa-m:#F7B9CF;
+  --amarelo:#FFD95A;--amarelo-cl:#FFF3C4;--verde:#8CCB5E;--verde-cl:#E6F5D8;
+  --btn:#1E9E5A;--btn-esc:#157A44;
+  --tinta:#3B2330;--cinza:#76626C;--linha:#F0DCE3;--creme:#FFF8F0;--creme-2:#FFF1E4;--branco:#fff
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;background:var(--creme);color:var(--tinta);line-height:1.55;-webkit-font-smoothing:antialiased;font-size:16.5px}
+img{max-width:100%;height:auto;display:block}
+.ico{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+h1,h2,h3,.fred{font-family:'Fredoka','Nunito',system-ui,sans-serif;letter-spacing:-.2px}
+h1 em,h2 em{font-style:normal;color:var(--rosa)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+.estreito{max-width:720px}
+.centro{text-align:center}
+section{padding:58px 0}
+/* fundos: creme com confeitos e creme liso */
+.confete{background-color:var(--creme);background-image:
+  radial-gradient(circle at 12% 18%,rgba(216,27,96,.10) 0 5px,transparent 6px),
+  radial-gradient(circle at 78% 9%,rgba(255,217,90,.45) 0 6px,transparent 7px),
+  radial-gradient(circle at 88% 64%,rgba(140,203,94,.30) 0 5px,transparent 6px),
+  radial-gradient(circle at 30% 82%,rgba(255,217,90,.40) 0 4px,transparent 5px),
+  radial-gradient(circle at 55% 40%,rgba(216,27,96,.07) 0 4px,transparent 5px);background-size:260px 260px}
+.liso{background:var(--creme-2)}
+.tag{display:inline-flex;align-items:center;gap:6px;background:var(--amarelo-cl);color:var(--rosa-esc);border:2px solid var(--amarelo);font-weight:800;font-size:13px;letter-spacing:.4px;text-transform:uppercase;padding:5px 14px;border-radius:999px;margin-bottom:14px}
+.tag.rosa{background:var(--rosa-cl);border-color:var(--rosa-m);color:var(--rosa)}
+.tag.verde{background:var(--verde-cl);border-color:var(--verde);color:#3E7A1C}
+h2{font-size:31px;line-height:1.15;font-weight:700;color:var(--tinta);margin-bottom:10px}
+.sub-sec{color:var(--cinza);font-size:16.5px;max-width:620px;margin:0 auto}
+
+/* botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--btn);color:#fff;text-decoration:none;font-family:'Fredoka',sans-serif;font-weight:600;font-size:20px;letter-spacing:.2px;padding:17px 30px;border-radius:999px;box-shadow:0 6px 0 var(--btn-esc),0 14px 26px rgba(30,158,90,.28);transition:transform .15s,box-shadow .15s;border:0;cursor:pointer;text-align:center;max-width:100%}
+.btn:hover{transform:translateY(2px);box-shadow:0 4px 0 var(--btn-esc),0 10px 20px rgba(30,158,90,.25)}
+.btn .ico{width:22px;height:22px;stroke-width:2.6}
+.btn.escuro{background:var(--tinta);box-shadow:0 6px 0 #1f1219,0 12px 22px rgba(59,35,48,.25);font-size:17px}
+.btn.claro{background:#fff;color:var(--rosa);box-shadow:0 6px 0 var(--rosa-m),0 12px 22px rgba(0,0,0,.12)}
+.pulsa{animation:pulsa 2.2s ease-in-out infinite}
+@keyframes pulsa{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+@media (prefers-reduced-motion:reduce){.pulsa{animation:none}}
+
+/* faixa do topo */
+.faixa-topo{background:var(--rosa);color:#fff;text-align:center;font-weight:800;font-size:14px;padding:9px 12px;letter-spacing:.2px}
+.faixa-topo b{color:var(--amarelo)}
+
+/* checks */
+.checks{list-style:none;display:grid;gap:9px}
+.checks li{position:relative;padding-left:32px;font-weight:600}
+.checks li::before{content:"";position:absolute;left:0;top:2px;width:22px;height:22px;border-radius:50%;background:var(--verde) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/14px no-repeat}
+.checks li.nao{color:var(--cinza);font-weight:600;text-decoration:line-through}
+.checks li.nao::before{background:#d9c9cf url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round'%3E%3Cpath d='M7 7l10 10M17 7L7 17'/%3E%3C/svg%3E") center/12px no-repeat}
+.checks li.bn::before{background:var(--rosa) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='9' width='16' height='11' rx='1.5'/%3E%3Cpath d='M12 9v11M3 9h18M12 9C10 5 6 5 7.5 8M12 9c2-4 6-4 4.5-1'/%3E%3C/svg%3E") center/14px no-repeat}
+
+/* ============ 1. TOPO ============ */
+.hero{padding:34px 0 50px}
+.hero .grade{display:grid;gap:22px;align-items:center}
+.hero h1{font-size:40px;line-height:1.05;font-weight:700;color:var(--tinta)}
+.hero h1 .num{display:inline-block;color:#fff;background:var(--rosa);border-radius:16px;padding:0 12px 2px;transform:rotate(-2deg);margin-right:4px;box-shadow:0 5px 0 var(--rosa-esc)}
+.hero h1 em{display:block}
+.hero .sub{font-size:18px;color:var(--cinza);margin-top:14px;max-width:560px}
+.hero .sub b{color:var(--tinta)}
+.hero .foto{position:relative}
+.hero .foto img{border-radius:28px;border:6px solid #fff;box-shadow:0 22px 50px rgba(163,18,74,.20);width:100%}
+.hero .selo-2{position:absolute;right:-6px;top:-12px;background:var(--amarelo);color:var(--rosa-esc);font-family:'Fredoka',sans-serif;font-weight:700;font-size:14px;line-height:1.05;text-align:center;width:96px;height:96px;border-radius:50%;display:flex;align-items:center;justify-content:center;transform:rotate(10deg);box-shadow:0 8px 18px rgba(0,0,0,.15);border:4px solid #fff}
+.hero .acao{display:grid;gap:20px;justify-items:start}
+.hero .acao .btn{width:100%;max-width:460px}
+.hero .checks{font-size:15.5px}
+
+/* ============ 2. PRA VOCÊ QUE ============ */
+.pra{display:grid;gap:14px;margin-top:26px}
+.pq{display:flex;gap:14px;align-items:flex-start;background:#fff;border:2px solid var(--linha);border-radius:20px;padding:16px 18px;box-shadow:0 6px 0 var(--linha)}
+.pq .ic{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:24px;color:var(--rosa);background:var(--rosa-cl)}
+.pq:nth-child(3n+2) .ic{background:var(--amarelo-cl);color:#B07A00}
+.pq:nth-child(3n) .ic{background:var(--verde-cl);color:#3E7A1C}
+.pq b{display:block;font-family:'Fredoka',sans-serif;font-weight:600;font-size:18.5px;line-height:1.2}
+.pq span{color:var(--cinza);font-size:15.5px}
+
+/* ============ 3. BENEFÍCIOS ============ */
+.bene-grade{display:grid;gap:26px;align-items:center;margin-top:26px}
+.benef{display:grid;gap:12px}
+.bf{display:flex;gap:12px;align-items:flex-start}
+.bf .ic{flex:none;width:42px;height:42px;border-radius:14px;background:var(--rosa);color:#fff;display:grid;place-items:center;font-size:21px;box-shadow:0 4px 0 var(--rosa-esc)}
+.bf b{display:block;font-family:'Fredoka',sans-serif;font-weight:600;font-size:18.5px;line-height:1.2}
+.bf span{color:var(--cinza);font-size:15.5px}
+.festa-foto{position:relative}
+.festa-foto img{border-radius:26px;border:6px solid #fff;box-shadow:0 18px 40px rgba(59,35,48,.16)}
+.festa-foto figcaption{position:absolute;left:14px;bottom:14px;background:rgba(255,255,255,.94);color:var(--tinta);font-weight:800;font-size:14px;padding:6px 12px;border-radius:999px}
+.ilustr{font-size:12.5px;color:var(--cinza);margin-top:8px;text-align:center}
+
+/* faixa de CTA */
+.faixa-cta{background:var(--rosa);color:#fff;text-align:center;padding:44px 0;position:relative;overflow:hidden}
+.faixa-cta::before,.faixa-cta::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.10)}
+.faixa-cta::before{width:220px;height:220px;left:-70px;top:-90px}.faixa-cta::after{width:160px;height:160px;right:-40px;bottom:-70px}
+.faixa-cta h2{color:#fff;font-size:28px}
+.faixa-cta p{color:#FFE3EE;margin:4px 0 20px;font-weight:700}
+
+/* ============ 4. COMO FUNCIONA (os 3 quadros que se alternam) ============ */
+.demo-grade{display:grid;gap:22px;align-items:center;margin-top:24px}
+.palco{position:relative;aspect-ratio:1/1;border-radius:28px;overflow:hidden;border:6px solid #fff;box-shadow:0 18px 40px rgba(59,35,48,.16);background:var(--creme-2)}
+.palco img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s ease}
+.palco img.on{opacity:1}
+.palco .rot{position:absolute;left:12px;top:12px;z-index:2;background:var(--rosa);color:#fff;font-family:'Fredoka',sans-serif;font-weight:600;font-size:16px;padding:6px 14px;border-radius:999px;box-shadow:0 4px 0 var(--rosa-esc)}
+.palco .barra{position:absolute;left:12px;right:12px;bottom:12px;z-index:2;display:flex;gap:6px}
+.palco .barra i{flex:1;height:5px;border-radius:5px;background:rgba(255,255,255,.55);overflow:hidden}
+.palco .barra i b{display:block;height:100%;width:0;background:#fff}
+.palco .barra i.feito b{width:100%}
+.palco .barra i.ativo b{animation:enche 2.6s linear forwards}
+@keyframes enche{to{width:100%}}
+.passos{display:grid;gap:12px;counter-reset:p}
+.passo{display:flex;gap:14px;align-items:center;background:#fff;border:2px solid var(--linha);border-radius:18px;padding:14px 16px;cursor:pointer;transition:border-color .2s,box-shadow .2s;text-align:left;font:inherit;color:inherit}
+.passo .n{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--rosa-cl);color:var(--rosa);font-family:'Fredoka',sans-serif;font-weight:700;font-size:20px}
+.passo b{display:block;font-family:'Fredoka',sans-serif;font-weight:600;font-size:18px;line-height:1.2}
+.passo span{color:var(--cinza);font-size:15px}
+.passo.on{border-color:var(--rosa);box-shadow:0 6px 0 var(--rosa-m)}
+.passo.on .n{background:var(--rosa);color:#fff}
+.mecanismo{margin-top:4px;background:var(--amarelo-cl);border:2px dashed var(--amarelo);border-radius:18px;padding:14px 16px;font-weight:700;font-size:16px}
+
+/* ============ 5. O QUE VOCÊ RECEBE ============ */
+.caixa{background:#fff;border:2px solid var(--linha);border-radius:28px;padding:26px 20px;box-shadow:0 10px 0 var(--linha);margin-top:26px}
+.caixa .checks{font-size:16px;max-width:760px;margin:0 auto}
+.caixa .checks li{font-weight:500}
+.duas-pg{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:26px auto 0;max-width:680px}
+.ver-pg{position:relative;display:block;border:0;background:none;cursor:zoom-in;padding:0;font:inherit;color:inherit}
+.ver-pg img{border-radius:10px;box-shadow:0 10px 24px rgba(59,35,48,.18);border:1px solid var(--linha)}
+.ver-pg .leg{display:block;margin-top:8px;font-weight:800;font-size:13.5px;color:var(--rosa-esc);text-align:center}
+.ver-pg .lupa{position:absolute;right:8px;top:8px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.95);color:var(--rosa);display:grid;place-items:center;font-size:18px;box-shadow:0 3px 8px rgba(0,0,0,.15)}
+.tit-lista{font-size:24px;font-weight:700;text-align:center;margin:36px 0 4px}
+.tit-lista+p{text-align:center;color:var(--cinza);font-size:15px;margin-bottom:18px}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cat{background:var(--creme);border:2px solid var(--linha);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.cat img{aspect-ratio:1/1;object-fit:cover;width:100%;background:var(--creme-2)}
+.cat .tx{padding:10px 12px 14px}
+.cat h3{font-size:19px;font-weight:700;color:var(--rosa);line-height:1.1}
+.cat .qt{display:inline-block;margin:5px 0 6px;font-size:12px;line-height:1.3;font-weight:800;color:var(--tinta);background:var(--amarelo-cl);border-radius:10px;padding:3px 8px}
+.cat p{font-size:13.5px;color:var(--cinza);line-height:1.4}
+.cat.basicos{background:var(--rosa-cl);border-color:var(--rosa-m)}
+.cat.basicos .letras{aspect-ratio:1/1;display:grid;place-items:center;font-family:'Fredoka',sans-serif;font-weight:700;color:var(--rosa);font-size:44px;line-height:1;text-align:center;background:#fff;border-bottom:2px solid var(--rosa-m)}
+.cat.basicos .letras small{display:block;font-size:26px;color:var(--tinta);margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:22px}
+.chips span{background:var(--verde-cl);color:#3E7A1C;font-weight:800;font-size:13.5px;padding:6px 13px;border-radius:999px}
+/* carrossel das páginas reais */
+.marq{overflow:hidden;margin-top:18px;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;padding:6px 0 16px}
+.marq.arrastando{cursor:grabbing}
+.trilho{display:flex;gap:14px;width:max-content;will-change:transform}
+.card-pg{flex:none;width:210px;border:0;background:none;padding:0;cursor:zoom-in}
+.card-pg img{border-radius:8px;box-shadow:0 10px 22px rgba(59,35,48,.18);border:1px solid var(--linha);pointer-events:none}
+.dica{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--cinza);font-size:14px;font-weight:700}
+
+/* ============ 6. BÔNUS ============ */
+.sobretitulo{display:block;font-weight:800;color:var(--cinza);font-size:15px;margin-bottom:4px}
+.bonus-lista{display:grid;gap:16px;margin-top:26px}
+.bonus{position:relative;background:#fff;border:2px solid var(--linha);border-radius:24px;padding:18px;display:grid;grid-template-columns:110px 1fr;gap:6px 16px;align-items:start;box-shadow:0 8px 0 var(--linha)}
+.bonus .num{grid-column:1/-1;justify-self:start;background:var(--rosa);color:#fff;font-family:'Fredoka',sans-serif;font-weight:600;font-size:14px;padding:3px 12px;border-radius:999px}
+.bonus .capa-img{grid-row:2/5;width:110px;filter:drop-shadow(0 8px 12px rgba(0,0,0,.18))}
+.bonus .capa-ic{grid-row:2/5;width:110px;aspect-ratio:3/4;border-radius:6px 12px 12px 6px;background:linear-gradient(135deg,var(--rosa) 0 30%,var(--amarelo-cl) 30%);display:grid;place-items:center;font-size:42px;color:var(--rosa-esc)}
+.bonus h3{font-size:20px;font-weight:700;line-height:1.15}
+.bonus p{color:var(--cinza);font-size:15px}
+.bonus .val{font-weight:900;color:var(--btn);font-size:15px}
+.bonus .val s{color:var(--cinza);font-weight:700;margin-right:6px}
+.total-bonus{text-align:center;margin-top:22px;font-weight:800;font-size:17px}
+.total-bonus em{font-style:normal;color:var(--btn)}
+
+/* ============ 7. PLANOS ============ */
+.compara{max-width:640px;margin:18px auto 0;text-align:center;font-size:15px;color:var(--cinza);font-weight:700}
+.planos-grid{display:grid;gap:22px;margin-top:28px;align-items:start}
+.plano{position:relative;background:#fff;border:2px solid var(--linha);border-radius:28px;padding:26px 22px 24px;text-align:center;box-shadow:0 10px 0 var(--linha)}
+.plano .nome{font-family:'Fredoka',sans-serif;font-weight:700;font-size:24px}
+.plano .voce{font-weight:900;font-size:13px;letter-spacing:.6px;text-transform:uppercase;color:var(--cinza);margin:14px 0 10px}
+.plano .checks{text-align:left;font-size:15.5px;margin-bottom:16px}
+.plano .de{color:var(--cinza);font-weight:700;font-size:15px}
+.plano .de s{color:var(--rosa)}
+.plano .valor{font-family:'Fredoka',sans-serif;font-weight:700;font-size:62px;line-height:1;color:var(--tinta);margin:4px 0 2px}
+.plano .valor small{font-size:24px;vertical-align:24px;margin-right:2px}
+.plano .unico{font-size:13.5px;color:var(--cinza);margin-bottom:16px;font-weight:700}
+.plano .btn{width:100%}
+.plano.top{border:4px solid var(--rosa);box-shadow:0 12px 0 var(--rosa-m),0 24px 50px rgba(216,27,96,.18);padding-top:34px}
+.plano.top .valor{color:var(--btn)}
+.fita{position:absolute;top:-17px;left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--amarelo);color:var(--rosa-esc);font-family:'Fredoka',sans-serif;font-weight:700;font-size:15px;padding:5px 18px;border-radius:999px;box-shadow:0 4px 0 #E2B92C}
+.inclusos{display:inline-block;margin-top:6px;background:var(--rosa-cl);color:var(--rosa);font-weight:900;font-size:13px;padding:4px 12px;border-radius:999px}
+.mock{position:relative;height:190px;max-width:330px;margin:18px auto 0}
+.mock .pg{position:absolute;width:40%;top:0;border-radius:6px;border:3px solid #fff;box-shadow:0 8px 18px rgba(0,0,0,.18)}
+.mock .m1{left:4%;transform:rotate(-8deg);top:10px}.mock .m2{right:4%;transform:rotate(8deg);top:10px}.mock .m3{left:30%;z-index:2}
+.mock .capinhas{position:absolute;left:0;right:0;bottom:-8px;z-index:3;display:flex;justify-content:center;gap:6px}
+.mock .capinhas img{width:22%;max-width:74px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.3))}
+.mock .capinhas img:nth-child(1){transform:rotate(-6deg) translateY(4px)}.mock .capinhas img:nth-child(3){transform:rotate(6deg) translateY(4px)}
+.mock .capinhas .capa-ic{width:22%;max-width:74px;aspect-ratio:3/4;border-radius:4px 8px 8px 4px;background:linear-gradient(135deg,var(--rosa) 0 30%,var(--amarelo-cl) 30%);box-shadow:0 6px 12px rgba(0,0,0,.25)}
+.econ{display:inline-block;background:var(--verde-cl);color:#2F6A12;font-weight:900;font-size:13.5px;padding:4px 12px;border-radius:999px;margin-bottom:14px}
+.mais10{display:block;font-weight:800;color:var(--rosa);font-size:14.5px;margin:-6px 0 12px}
+.selinhos{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 14px;margin-top:16px;color:var(--cinza);font-size:13px;font-weight:800}
+.selinhos span{display:inline-flex;align-items:center;gap:5px}
+.selinhos .ico{font-size:16px;color:var(--btn)}
+
+/* ============ 8. GARANTIA ============ */
+.gar{display:grid;gap:20px;align-items:center;justify-items:center;text-align:center;background:#fff;border:2px solid var(--linha);border-radius:28px;padding:28px 22px;box-shadow:0 10px 0 var(--linha)}
+.selo-g{width:150px;height:150px;border-radius:50%;background:var(--amarelo);display:grid;place-items:center;box-shadow:0 0 0 8px var(--amarelo-cl),0 0 0 11px var(--amarelo),0 14px 26px rgba(0,0,0,.14);color:var(--rosa-esc);text-align:center;font-family:'Fredoka',sans-serif;line-height:1}
+.selo-g b{display:block;font-size:58px;font-weight:700}
+.selo-g span{font-size:15px;font-weight:600}
+.gar p{color:var(--cinza);max-width:560px}
+
+/* ============ 9. FAQ ============ */
+.faq details{background:#fff;border:2px solid var(--linha);border-radius:18px;margin-top:10px;overflow:hidden}
+.faq summary{list-style:none;cursor:pointer;padding:16px 50px 16px 18px;font-weight:800;font-size:16.5px;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:18px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;background:var(--rosa-cl);color:var(--rosa);display:grid;place-items:center;font-family:'Fredoka',sans-serif;font-weight:700;font-size:20px;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq details p{padding:0 18px 16px;color:var(--cinza)}
+
+/* ============ 10. FINAL ============ */
+.final{background:var(--rosa);color:#fff;text-align:center;padding:56px 0}
+.final h2{color:#fff;font-size:30px}
+.final h2 em{color:var(--amarelo)}
+.final .sub{color:#FFE3EE;font-weight:700;margin:6px auto 20px;max-width:560px}
+.final .preco{background:#fff;color:var(--tinta);border-radius:24px;padding:18px 22px;max-width:360px;margin:0 auto 24px;box-shadow:0 10px 0 var(--rosa-esc)}
+.final .preco .de{color:var(--cinza);font-weight:700}
+.final .preco .de s{color:var(--rosa)}
+.final .preco .valor{font-family:'Fredoka',sans-serif;font-weight:700;font-size:58px;line-height:1;color:var(--btn)}
+.final .preco .valor small{font-size:22px;vertical-align:22px}
+.final .preco .unico{font-size:13.5px;color:var(--cinza);font-weight:700}
+
+footer{background:var(--tinta);color:#D8C7CF;text-align:center;font-size:13px;padding:28px 18px 34px;display:grid;gap:6px}
+footer b{color:#fff}
+footer a{color:#fff}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:50;background:rgba(30,16,24,.94);display:none;flex-direction:column}
+.lb.on{display:flex}
+.lb-topo{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;color:#fff;font-weight:700;font-size:14px}
+.lb-fechar{background:#fff;color:var(--tinta);border:0;border-radius:999px;padding:8px 16px;font-weight:900;font-size:14px;cursor:pointer}
+.lb-area{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;display:flex;justify-content:center;align-items:flex-start;padding:0 10px 20px}
+.lb-area img{max-width:min(980px,100%);width:auto;border-radius:6px}
+
+/* ============ DESKTOP ============ */
+@media (min-width:760px){
+  .pra{grid-template-columns:1fr 1fr}
+  .cats{grid-template-columns:repeat(4,1fr)}
+  .bonus-lista{grid-template-columns:repeat(3,1fr)}
+  .bonus{grid-template-columns:1fr;text-align:center;justify-items:center}
+  .bonus .num{justify-self:center}
+  .bonus .capa-img,.bonus .capa-ic{grid-row:auto;width:150px}
+  .planos-grid{grid-template-columns:1fr 1.1fr;max-width:880px;margin-left:auto;margin-right:auto}
+  .gar{grid-template-columns:auto 1fr;text-align:left;justify-items:start;padding:32px 36px}
+  .card-pg{width:250px}
+}
+@media (min-width:960px){
+  .hero{padding:50px 0 64px}
+  .hero .grade{grid-template-columns:1.05fr 1fr;grid-template-areas:"txt foto" "acao foto";column-gap:46px;row-gap:24px}
+  .hero .txt{grid-area:txt;align-self:end}.hero .foto{grid-area:foto}.hero .acao{grid-area:acao;align-self:start}
+  .hero h1{font-size:54px}
+  h2{font-size:38px}
+  .bene-grade{grid-template-columns:1fr 1fr;gap:40px}
+  .demo-grade{grid-template-columns:1fr 1fr;gap:40px}
+  section{padding:76px 0}
+}
+@media (max-width:380px){.hero h1{font-size:34px}h2{font-size:27px}.btn{font-size:18px;padding:16px 20px}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-seta" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-lupa" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M11 8v6M8 11h6"/></symbol>
+  <symbol id="i-mao" viewBox="0 0 24 24"><path d="M8 11V5.5a1.5 1.5 0 013 0V11M11 10V4.5a1.5 1.5 0 013 0V11M14 10.5V6a1.5 1.5 0 013 0v7.5c0 4-2.5 7.5-6.5 7.5-3 0-4.5-1.5-6-4l-2-3.5a1.5 1.5 0 012.6-1.5L8 13.5"/></symbol>
+  <symbol id="i-bolo" viewBox="0 0 24 24"><path d="M4 20h16M5 20v-7h14v7M5 16c2 1.5 3.5 1.5 5 0s3.5-1.5 5 0 3 1.5 4 0M12 13V9M12 6.5c-1 0-1-1.5 0-3 1 1.5 1 3 0 3z"/></symbol>
+  <symbol id="i-loja" viewBox="0 0 24 24"><path d="M4 9l1.5-5h13L20 9M4 9h16v2a2.7 2.7 0 01-5.3 0 2.7 2.7 0 01-5.4 0A2.7 2.7 0 014 11zM5 13v7h14v-7M10 20v-4h4v4"/></symbol>
+  <symbol id="i-lapis" viewBox="0 0 24 24"><path d="M16 3l5 5L8 21H3v-5zM13 6l5 5"/></symbol>
+  <symbol id="i-relogio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-coracao" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></symbol>
+  <symbol id="i-tesoura" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.2 7.8L20 18M8.2 16.2L20 6"/></symbol>
+  <symbol id="i-palito" viewBox="0 0 24 24"><path d="M4 20L18 6M18 6l2-2"/><path d="M14 4c3 0 6 3 6 6" stroke-dasharray="2 2.5"/></symbol>
+  <symbol id="i-camadas" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></symbol>
+  <symbol id="i-paleta" viewBox="0 0 24 24"><path d="M12 3a9 9 0 100 18c1.5 0 2-1 2-2s-1-1.5-1-2.5 1-1.5 2-1.5h2a4 4 0 004-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11" r="1.3"/><circle cx="10.5" cy="7" r="1.3"/><circle cx="15" cy="7.5" r="1.3"/></symbol>
+  <symbol id="i-lista" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+  <symbol id="i-tigela" viewBox="0 0 24 24"><path d="M3 11h18a9 9 0 01-18 0zM8 20h8M9 7c0-1.5 1-1.5 1-3M14 7c0-1.5 1-1.5 1-3"/></symbol>
+  <symbol id="i-escudo" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+  <symbol id="i-cadeado" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></symbol>
+  <symbol id="i-raio" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+  <symbol id="i-familia" viewBox="0 0 24 24"><circle cx="8" cy="7" r="3"/><circle cx="17" cy="9" r="2.3"/><path d="M3 20c0-3.3 2.2-6 5-6s5 2.7 5 6M13.5 20c0-2.5 1.6-4.5 3.5-4.5s3.5 2 3.5 4.5"/></symbol>
+  <symbol id="i-calendario" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 14h2M14 14h2M8 17h2"/></symbol>
+</svg>
+
+<!-- faixa-topo: urgência provisória (o Heitor pode trocar) -->
+<div class="faixa-topo">⏱ Oferta especial somente hoje <b data-hoje>09/12/2026</b></div>
+
+<main>
+<!-- ============ 1. TOPO ============ -->
+<section class="hero confete">
+  <div class="wrap grade">
+    <div class="txt">
+      <span class="tag">Sem cortador e sem saber desenhar</span>
+      <h1><span class="num">+500</span> Moldes de Apliques <em>em Pasta Americana</em></h1>
+      <p class="sub">Imprima, ponha em cima da pasta e risque com um palito. <b>Os apliques do bolo e dos docinhos em 51 temas de festa.</b></p>
+    </div>
+    <div class="foto">
+      <img src="img/hero.webp" width="1000" height="1000" alt="Bolo e brigadeiros com aplique de leãozinho ao lado da ficha colorida e do molde impresso" fetchpriority="high">
+      <span class="selo-2">51<br>temas</span>
+    </div>
+    <div class="acao">
+      <a href="#planos" class="btn ir-ancora pulsa">Quero os 500 moldes <svg class="ico"><use href="#i-seta"/></svg></a>
+      <ul class="checks">
+        <li>Bichinhos, menina, menino, bebê, Natal e muito mais</li>
+        <li>Heróis, princesas e os personagens que as crianças mais pedem</li>
+        <li>Cada molde em 2 tamanhos: bolo (10 cm) e docinho (3,5 cm)</li>
+        <li>PDF pra imprimir em A4, na hora</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. PRA VOCÊ QUE (personas do ESTUDO.md, seção 1) ============ -->
+<section class="liso">
+  <div class="wrap">
+    <div class="centro">
+      <span class="tag rosa">Pra quem é</span>
+      <h2>Feito pra <em>você que…</em></h2>
+    </div>
+    <div class="pra">
+      <div class="pq"><div class="ic"><svg class="ico"><use href="#i-bolo"/></svg></div><div><b>Vai fazer a festa do filho em casa</b><span>e quer o bolo e os docinhos no mesmo tema.</span></div></div>
+      <div class="pq"><div class="ic"><svg class="ico"><use href="#i-loja"/></svg></div><div><b>Faz docinho pra vender</b><span>e quer entregar o personalizado que o cliente pede.</span></div></div>
+      <div class="pq"><div class="ic"><svg class="ico"><use href="#i-lapis"/></svg></div><div><b>Acha lindo o aplique de festa</b><span>mas nunca soube desenhar.</span></div></div>
+      <div class="pq"><div class="ic"><svg class="ico"><use href="#i-calendario"/></svg></div><div><b>Recebeu pedido num tema que nunca fez</b><span>e quer o molde pronto pra começar hoje.</span></div></div>
+      <div class="pq"><div class="ic"><svg class="ico"><use href="#i-familia"/></svg></div><div><b>Faz o bolo dos netos e da família</b><span>e quer acertar o bichinho que eles pediram.</span></div></div>
+      <div class="pq"><div class="ic"><svg class="ico"><use href="#i-tesoura"/></svg></div><div><b>Não quer comprar um cortador a cada festa</b><span>um de cada tema, que depois fica na gaveta.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. BENEFÍCIOS ============ -->
+<section class="confete">
+  <div class="wrap">
+    <div class="centro">
+      <span class="tag verde">O que muda pra você</span>
+      <h2>A festa inteira <em>no mesmo tema</em></h2>
+    </div>
+    <div class="bene-grade">
+      <figure class="festa-foto">
+        <img src="img/festa.webp" width="900" height="900" alt="Mesa de festa em casa com bolo, bentô e brigadeiros com aplique de ursinho" loading="lazy">
+        <figcaption>Bolo, bentô e docinhos com o mesmo ursinho</figcaption>
+      </figure>
+      <div class="benef">
+        <div class="bf"><div class="ic"><svg class="ico"><use href="#i-tesoura"/></svg></div><div><b>Não precisa de cortador</b><span>O molde é de papel. Imprime quantas vezes quiser.</span></div></div>
+        <div class="bf"><div class="ic"><svg class="ico"><use href="#i-lapis"/></svg></div><div><b>Não precisa desenhar</b><span>O contorno vem pronto. Você só risca por cima.</span></div></div>
+        <div class="bf"><div class="ic"><svg class="ico"><use href="#i-camadas"/></svg></div><div><b>Bolo e docinho combinando</b><span>O mesmo personagem no topo do bolo, no bentô e no brigadeiro.</span></div></div>
+        <div class="bf"><div class="ic"><svg class="ico"><use href="#i-paleta"/></svg></div><div><b>A cor de cada peça</b><span>Cada personagem já diz qual cor vai em cada pecinha.</span></div></div>
+        <div class="bf"><div class="ic"><svg class="ico"><use href="#i-lista"/></svg></div><div><b>Monta na ordem certa</b><span>Peças numeradas e a montagem em 5 ou 6 passos.</span></div></div>
+        <div class="bf"><div class="ic"><svg class="ico"><use href="#i-tigela"/></svg></div><div><b>Na pasta que você já usa</b><span>Americana, de leite em pó ou de chocolate.</span></div></div>
+      </div>
+    </div>
+    <p class="ilustr">Imagem ilustrativa.</p>
+  </div>
+</section>
+
+<section class="faixa-cta">
+  <div class="wrap estreito">
+    <h2>O tema que pedirem, você já tem o molde</h2>
+    <p>Aproveite o preço de hoje</p>
+    <a href="#planos" class="btn claro ir-ancora">Quero os 500 moldes <svg class="ico"><use href="#i-seta"/></svg></a>
+  </div>
+</section>
+
+<!-- ============ 4. COMO FUNCIONA (os 3 quadros se alternam como um GIF; clique num passo para ver) ============ -->
+<section class="liso" id="como">
+  <div class="wrap">
+    <div class="centro">
+      <span class="tag">Como funciona</span>
+      <h2>É só <em>riscar por cima</em></h2>
+    </div>
+    <div class="demo-grade">
+      <div class="palco" id="palco" aria-label="Os 3 passos: imprimir, riscar e montar">
+        <img class="on" src="img/passos/passo-1.webp" width="760" height="760" alt="Mãos tirando da impressora a folha com o molde do leãozinho">
+        <img src="img/passos/passo-2.webp" width="760" height="760" alt="Mão riscando com um palito o contorno do molde em cima da pasta amarela" loading="lazy">
+        <img src="img/passos/passo-3.webp" width="760" height="760" alt="Mãos pondo o aplique de leãozinho em cima do brigadeiro" loading="lazy">
+        <span class="rot" id="palco-rot">1 · Imprima</span>
+        <div class="barra"><i><b></b></i><i><b></b></i><i><b></b></i></div>
+      </div>
+      <div class="passos">
+        <button class="passo on" type="button" data-q="0"><span class="n">1</span><span><b>Imprima o molde</b><span>Em A4, no tamanho real. Escolha bolo ou docinho.</span></span></button>
+        <button class="passo" type="button" data-q="1"><span class="n">2</span><span><b>Risque com um palito</b><span>Papel em cima da pasta aberta: contorne e recorte.</span></span></button>
+        <button class="passo" type="button" data-q="2"><span class="n">3</span><span><b>Monte e ponha no doce</b><span>As peças na ordem da ficha, e pronto.</span></span></button>
+        <p class="mecanismo">O molde vem no tamanho certinho. Você não desenha nada: só passa a ponta do palito em volta do papel.</p>
+      </div>
+    </div>
+    <p class="ilustr">Imagens ilustrativas.</p>
+  </div>
+</section>
+
+<!-- ============ 5. O QUE VOCÊ RECEBE (contagem do BRIEFING-PRODUCAO.md, seções 4 e 5) ============ -->
+<section class="confete" id="receber">
+  <div class="wrap">
+    <div class="centro">
+      <span class="tag verde">O que você recebe</span>
+      <h2>Tudo o que vem <em>no material</em></h2>
+    </div>
+    <div class="caixa">
+      <ul class="checks">
+        <li><span><b>500 moldes de apliques</b>: 240 personagens, 204 complementos, o alfabeto, os números e 20 formas</span></li>
+        <li><span><b>51 temas de festa</b>, separados em 7 categorias</span></li>
+        <li><span><b>A ficha colorida de cada personagem</b>: o bolo pronto, as peças soltas, as cores e a ordem de montagem</span></li>
+        <li><span><b>O molde em tamanho real</b>, em 2 tamanhos: bolo (10 cm) e docinho (3,5 cm)</span></li>
+        <li><span><b>Os complementos de cada tema</b> (folha, estrela, balão, nuvem) e as <b>letras e números</b> pro nome e a idade</span></li>
+        <li><span><b>PDF pra imprimir em A4</b>, separado por tema</span></li>
+      </ul>
+
+      <h3 class="tit-lista">Cada personagem vem em 2 páginas</h3>
+      <p>Toque na página para ver inteira.</p>
+      <div class="duas-pg" style="margin-top:0">
+        <button class="ver-pg" type="button" data-zoom="img/zoom/leao-f.webp" data-legenda="Página 1 · Ficha colorida do Leãozinho">
+          <img src="img/paginas/leao-f.webp" width="520" height="736" alt="Ficha colorida do Leãozinho do Safari: bolo pronto, vista explodida, peças e cores, ordem de montagem" loading="lazy">
+          <span class="lupa"><svg class="ico"><use href="#i-lupa"/></svg></span>
+          <span class="leg">Página 1 · Ficha colorida</span>
+        </button>
+        <button class="ver-pg" type="button" data-zoom="img/zoom/leao-m.webp" data-legenda="Página 2 · Molde do Leãozinho em tamanho real">
+          <img src="img/paginas/leao-m.webp" width="520" height="736" alt="Molde do Leãozinho em preto e branco, tamanho bolo e tamanho docinho, com régua de 5 cm" loading="lazy">
+          <span class="lupa"><svg class="ico"><use href="#i-lupa"/></svg></span>
+          <span class="leg">Página 2 · Molde em tamanho real</span>
+        </button>
+      </div>
+
+      <h3 class="tit-lista">Os 51 temas, em 7 categorias</h3>
+      <p>E mais os básicos pra escrever o nome e a idade.</p>
+      <div class="cats">
+        <div class="cat"><img src="img/categorias/bichinhos.webp" width="480" height="480" alt="Brigadeiros com apliques de bichinhos" loading="lazy"><div class="tx"><h3>Bichinhos</h3><span class="qt">7 temas · 38 personagens</span><p>Safari, Fazendinha, Ursinho, Fundo do Mar, Bosque, Dinossauros e Jardim Encantado</p></div></div>
+        <div class="cat"><img src="img/categorias/menina.webp" width="480" height="480" alt="Brigadeiros com apliques de unicórnio, coroa e sereia" loading="lazy"><div class="tx"><h3>Menina</h3><span class="qt">6 temas · 24 personagens</span><p>Princesa, Bailarina, Sereia, Unicórnio, Fada e Boneca de Pano</p></div></div>
+        <div class="cat"><img src="img/categorias/menino.webp" width="480" height="480" alt="Brigadeiros com apliques de foguete, astronauta e bola" loading="lazy"><div class="tx"><h3>Menino</h3><span class="qt">5 temas · 23 personagens</span><p>Carrinhos, Futebol, Astronauta, Construção e Pirata</p></div></div>
+        <div class="cat"><img src="img/categorias/personagens.webp" width="480" height="480" alt="Brigadeiros com apliques de heróis e princesa" loading="lazy"><div class="tx"><h3>Personagens</h3><span class="qt">17 temas · 87 personagens</span><p>Heróis, princesas e os personagens que as crianças mais pedem</p></div></div>
+        <div class="cat"><img src="img/categorias/bebe.webp" width="480" height="480" alt="Brigadeiros com apliques de chá de bebê" loading="lazy"><div class="tx"><h3>Bebê</h3><span class="qt">5 temas · 21 personagens</span><p>Chá de Bebê, Chá Revelação, Batizado, Mesversário e Chuva de Amor</p></div></div>
+        <div class="cat"><img src="img/categorias/datas.webp" width="480" height="480" alt="Brigadeiros com apliques de Natal" loading="lazy"><div class="tx"><h3>Datas</h3><span class="qt">6 temas · 28 personagens</span><p>Natal, Páscoa, Festa Junina, Dia das Mães, Dia dos Pais e Halloween</p></div></div>
+        <div class="cat"><img src="img/categorias/ocasioes.webp" width="480" height="480" alt="Brigadeiros com apliques de flores e alianças" loading="lazy"><div class="tx"><h3>Ocasiões</h3><span class="qt">5 temas · 19 personagens</span><p>Flores, Casamento, 15 Anos, Boteco e Formatura</p></div></div>
+        <div class="cat basicos"><div class="letras">ABC<small>1 2 3 ♥</small></div><div class="tx"><h3>Básicos</h3><span class="qt">56 moldes</span><p>Alfabeto de A a Z, números de 0 a 9 e 20 formas (coração, estrela, laço, nuvem…)</p></div></div>
+      </div>
+      <p class="ilustr">Fotos das categorias: imagens ilustrativas.</p>
+
+      <h3 class="tit-lista">Veja páginas do material</h3>
+      <p>Arraste para o lado e toque para ver inteira.</p>
+    </div>
+  </div>
+  <div class="marq" data-dir="1" aria-label="Páginas reais do material"><div class="trilho"></div></div>
+  <p class="dica"><svg class="ico"><use href="#i-mao"/></svg>Páginas reais: a ficha e o molde de cada personagem</p>
+  <div class="wrap">
+    <div class="chips"><span>PDF pra celular e computador</span><span>Imprime em A4</span><span>Envio imediato</span></div>
+  </div>
+</section>
+
+<!-- ============ 6. BÔNUS (= os 3 order bumps da OFERTA.md; entram na fila do entregador, ainda NÃO existem) ============ -->
+<section class="liso" id="bonus">
+  <div class="wrap">
+    <div class="centro">
+      <span class="sobretitulo">E não para por aí, você também vai receber</span>
+      <h2>3 bônus <em>exclusivos</em></h2>
+      <span class="tag rosa" style="margin:4px 0 0">Só no plano completo</span>
+    </div>
+    <div class="bonus-lista">
+      <div class="bonus">
+        <span class="num">Bônus 01</span>
+        <img class="capa-img" src="img/bonus/bonus-1.webp" width="640" height="800" alt="Capa do bônus Tabela de Cores Prontas" loading="lazy">
+        <h3>Tabela de Cores Prontas</h3>
+        <p>100 tons de pasta com a mistura de cada um: tiffany, champanhe, cor de pele, preto, vermelho…</p>
+        <span class="val"><s>R$ 19,90</s>GRÁTIS</span>
+      </div>
+      <div class="bonus">
+        <span class="num">Bônus 02</span>
+        <img class="capa-img" src="img/bonus/bonus-2.webp" width="640" height="800" alt="Capa do bônus Pasta de Leite em Pó Que Não Racha" loading="lazy">
+        <h3>Pasta de Leite em Pó Que Não Racha</h3>
+        <p>A receita testada e o que fazer se a pasta rachar, melar ou endurecer.</p>
+        <span class="val"><s>R$ 19,90</s>GRÁTIS</span>
+      </div>
+      <div class="bonus">
+        <span class="num">Bônus 03</span>
+        <img class="capa-img" src="img/bonus/bonus-3.webp" width="640" height="800" alt="Capa do bônus Cronograma da Festa" loading="lazy">
+        <h3>Cronograma da Festa</h3>
+        <p>Quantos dias antes fazer cada coisa, do aplique aos docinhos, e como guardar.</p>
+        <span class="val"><s>R$ 19,90</s>GRÁTIS</span>
+      </div>
+    </div>
+    <p class="total-bonus">Total em bônus: R$ 59,70 · Hoje: <em>grátis no plano completo</em></p>
+  </div>
+</section>
+
+<!-- ============ 7. PLANOS ============ -->
+<section class="confete" id="planos">
+  <div class="wrap">
+    <div class="centro">
+      <span class="tag rosa">⏱ Oferta termina hoje</span>
+      <h2>Escolha a opção <em>ideal pra você</em></h2>
+      <!-- Ejetor a R$ 19,99: anúncio da Mimo Cortadores na Biblioteca de Anúncios (id 2050544662229056, no ar desde 30/07/2026),
+           registrado na BASE-COPY-2026-12-06.md, seção 3.7. -->
+      <p class="compara">Um ejetor de um tema só sai a partir de R$ 19,99. Aqui são 500 moldes.</p>
+    </div>
+    <div class="planos-grid">
+      <div class="plano">
+        <div class="nome">Plano básico</div>
+        <div class="voce">Você recebe</div>
+        <ul class="checks">
+          <li>500 Moldes de Apliques em Pasta Americana</li>
+          <li>51 temas, com a ficha colorida e o molde em 2 tamanhos</li>
+          <li>Letras, números e formas</li>
+          <li class="nao">3 bônus não inclusos</li>
+        </ul>
+        <div class="de">De <s>R$ 47,00</s> por:</div>
+        <div class="valor"><small>R$</small><span data-preco>17,90</span></div>
+        <div class="unico">pagamento único</div>
+        <a href="#planos" class="btn escuro ir-checkout" data-plano="basico">Quero somente o básico</a>
+      </div>
+
+      <div class="plano top">
+        <span class="fita">⭐ Melhor custo-benefício</span>
+        <div class="nome">Plano completo</div>
+        <span class="inclusos">Os 3 bônus inclusos</span>
+        <div class="mock">
+          <img class="pg m1" src="img/paginas/urso-f.webp" width="520" height="736" alt="" loading="lazy">
+          <img class="pg m2" src="img/paginas/baleia-f.webp" width="520" height="736" alt="" loading="lazy">
+          <img class="pg m3" src="img/paginas/leao-f.webp" width="520" height="736" alt="Páginas do material e os 3 bônus" loading="lazy">
+          <div class="capinhas"><img src="img/bonus/bonus-1.webp" width="640" height="800" alt="" loading="lazy"><img src="img/bonus/bonus-2.webp" width="640" height="800" alt="" loading="lazy"><img src="img/bonus/bonus-3.webp" width="640" height="800" alt="" loading="lazy"></div>
+        </div>
+        <div class="voce">Você recebe</div>
+        <ul class="checks">
+          <li><b>500 Moldes de Apliques em Pasta Americana</b></li>
+          <li>51 temas, com a ficha colorida e o molde em 2 tamanhos</li>
+          <li>Letras, números e formas</li>
+          <li class="bn"><span><b>Bônus 01</b> Tabela de Cores Prontas</span></li>
+          <li class="bn"><span><b>Bônus 02</b> Pasta de Leite em Pó Que Não Racha</span></li>
+          <li class="bn"><span><b>Bônus 03</b> Cronograma da Festa</span></li>
+        </ul>
+        <div class="de">Valor total <s>R$ 106,70</s> · hoje</div>
+        <div class="valor"><small>R$</small><span data-preco-completo>27,90</span></div>
+        <div class="unico">pagamento único</div>
+        <span class="mais10">Só R$ 10 a mais que o básico pra levar os 3 bônus</span>
+        <a href="#planos" class="btn ir-checkout pulsa" data-plano="completo">Quero o plano completo</a>
+        <div class="selinhos">
+          <span><svg class="ico"><use href="#i-escudo"/></svg>7 dias de garantia</span>
+          <span><svg class="ico"><use href="#i-cadeado"/></svg>Compra segura</span>
+          <span><svg class="ico"><use href="#i-raio"/></svg>Acesso imediato</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8. GARANTIA ============ -->
+<section class="liso">
+  <div class="wrap estreito">
+    <div class="gar">
+      <div class="selo-g"><div><b>7</b><span>dias de<br>garantia</span></div></div>
+      <div>
+        <h2>Imprimiu e não gostou? <em>Devolvemos tudo.</em></h2>
+        <p>Você tem 7 dias pra baixar, imprimir e testar os moldes. Se não gostar, é só pedir o reembolso dentro do prazo e o valor volta inteiro.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 9. FAQ (perguntas reais do ESTUDO.md, seções 4 e 12) ============ -->
+<section class="faq confete">
+  <div class="wrap estreito">
+    <div class="centro"><span class="tag">Dúvidas</span><h2>Perguntas frequentes</h2></div>
+    <details><summary>Como eu recebo?</summary><p>Logo depois do pagamento, o acesso chega no seu e-mail. Os moldes são PDFs separados por tema: abre no celular ou no computador e imprime em A4.</p></details>
+    <details><summary>Preciso de cortador ou ejetor?</summary><p>Não. O molde é de papel: você põe em cima da pasta aberta e risca o contorno com um palito de dente.</p></details>
+    <details><summary>Não sei desenhar. Consigo fazer?</summary><p>Consegue. O desenho já vem pronto e no tamanho certo. Você só passa o palito em volta do papel, e a ficha mostra a ordem de montar as peças.</p></details>
+    <details><summary>Serve pra pasta de leite em pó e de chocolate?</summary><p>Serve. O molde funciona em qualquer pasta que se abre com rolinho: americana, de leite em pó ou de chocolate.</p></details>
+    <details><summary>Com quantos dias de antecedência posso fazer os apliques?</summary><p>Cada ficha traz a antecedência e como guardar. E o Cronograma da Festa, bônus do plano completo, mostra quantos dias antes fazer cada coisa, do aplique aos docinhos.</p></details>
+    <details><summary>Como acerto a cor de cada peça?</summary><p>Cada personagem tem a tabela de peças e cores. No plano completo vem também a Tabela de Cores Prontas, com a mistura de cada tom.</p></details>
+    <details><summary>Tem o tema que eu preciso?</summary><p>São 51 temas: bichinhos, menina, menino, bebê, datas como Natal e Páscoa, casamento, 15 anos, e os heróis, princesas e personagens que as crianças mais pedem. A lista está em "O que você recebe".</p></details>
+    <details><summary>Como imprimo no tamanho certo?</summary><p>Imprima em A4 com "tamanho real" ou "100%", sem ajustar à página. Cada molde tem uma régua de 5 cm pra você conferir.</p></details>
+    <details><summary>Dá pra usar no bentô e no cupcake?</summary><p>Dá. O tamanho bolo vai no topo e na lateral do bolo e do bentô. O tamanho docinho vai no brigadeiro, no cupcake e no pão de mel.</p></details>
+    <details><summary>Posso vender os doces que eu fizer?</summary><p>Pode. O que você faz com os moldes é seu. Só não é permitido revender ou repassar os arquivos.</p></details>
+    <details><summary>Qual a diferença entre os planos?</summary><p>Os dois têm os 500 moldes completos. O plano completo leva também os 3 bônus: Tabela de Cores Prontas, Pasta de Leite em Pó Que Não Racha e Cronograma da Festa.</p></details>
+    <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia. Pediu o reembolso dentro do prazo, o valor volta inteiro.</p></details>
+  </div>
+</section>
+
+<!-- ============ 10. PREÇO NO FINAL ============ -->
+<section class="final">
+  <div class="wrap estreito">
+    <h2>O tema que pedirem, <em>você já tem o molde</em></h2>
+    <p class="sub">+500 moldes de apliques em 51 temas, pro bolo e pros docinhos da festa.</p>
+    <div class="preco">
+      <div class="de">De <s>R$ 47,00</s> por apenas</div>
+      <div class="valor"><small>R$</small> <span data-preco>17,90</span></div>
+      <div class="unico">pagamento único · acesso na hora</div>
+    </div>
+    <a href="#planos" class="btn claro ir-ancora pulsa">Quero os 500 moldes <svg class="ico"><use href="#i-seta"/></svg></a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div><b>500 Moldes de Apliques em Pasta Americana</b></div>
+  <div>Produto digital (PDF), entregue por e-mail. Imagens ilustrativas.</div>
+  <div>Uso pessoal. A revenda ou o compartilhamento dos arquivos não é autorizado.</div>
+  <div><a href="privacidade.html">Política de privacidade</a> · © 2026. Todos os direitos reservados.</div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Página ampliada">
+  <div class="lb-topo"><span id="lb-leg"></span><button class="lb-fechar" id="lb-fechar" type="button">Fechar ✕</button></div>
+  <div class="lb-area" id="lb-area"><img id="lb-img" alt=""></div>
+</div>
+
+<script>
+  // ============ PÁGINAS REAIS (pilotos aprovados). Quando sair a produção, acrescentar aqui e rodar _geracao/imagens.cjs ============
+  var PAGINAS = [['leao-f','Ficha do Leãozinho'],['vaca-m','Molde da Vaquinha'],['urso-f','Ficha do Ursinho Fofo'],['baleia-m','Molde da Baleia'],
+    ['vaca-f','Ficha da Vaquinha'],['leao-m','Molde do Leãozinho'],['baleia-f','Ficha da Baleia'],['urso-m','Molde do Ursinho Fofo']];
+
+  // ============ CARROSSEL: anda sozinho, dá pra arrastar e tocar para ampliar ============
+  (function () {
+    var reduz = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.querySelectorAll('.marq').forEach(function (m) {
+      var tr = m.querySelector('.trilho'), dir = +m.dataset.dir;
+      var html = PAGINAS.map(function (p) {
+        return '<button class="card-pg" type="button" data-zoom="img/zoom/' + p[0] + '.webp" data-legenda="' + p[1] + '"><img src="img/paginas/' + p[0] + '.webp" width="520" height="736" alt="' + p[1] + ', página real do material" loading="lazy" draggable="false"></button>';
+      }).join('');
+      tr.innerHTML = html + html; // duas voltas: dá a ilusão de infinito
+      var x = 0, w = 0, arr = false, sx = 0, x0 = 0, ultimo = 0, visivel = true, moveu = 0;
+      var vel = reduz ? 0 : 0.035; // px por ms
+      function medir() { w = tr.scrollWidth / 2; if (dir > 0 && x === 0) x = -w; }
+      function prende() { if (!w) return; while (x <= -w) x += w; while (x > 0) x -= w; }
+      function desenha() { tr.style.transform = 'translate3d(' + x + 'px,0,0)'; }
+      function passo(t) {
+        if (ultimo && !arr && visivel) { x += dir * vel * Math.min(t - ultimo, 50); prende(); desenha(); }
+        ultimo = t; requestAnimationFrame(passo);
+      }
+      tr.querySelectorAll('img').forEach(function (i) { i.addEventListener('load', medir); });
+      window.addEventListener('resize', medir);
+      medir(); desenha(); requestAnimationFrame(passo);
+      if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { visivel = e[0].isIntersecting; }).observe(m);
+      m.addEventListener('pointerdown', function (e) { arr = true; moveu = 0; sx = e.clientX; x0 = x; m.classList.add('arrastando'); });
+      m.addEventListener('pointermove', function (e) { if (!arr) return; moveu = Math.max(moveu, Math.abs(e.clientX - sx)); x = x0 + (e.clientX - sx); prende(); desenha(); });
+      var solta = function () { arr = false; m.classList.remove('arrastando'); };
+      m.addEventListener('pointerup', solta); m.addEventListener('pointercancel', solta); m.addEventListener('pointerleave', solta);
+      // arrastou = não abre o zoom
+      m.addEventListener('click', function (e) { if (moveu > 8) { e.stopPropagation(); e.preventDefault(); } }, true);
+    });
+  })();
+
+  // ============ COMO FUNCIONA: os 3 quadros trocam sozinhos (tipo GIF); tocar num passo mostra aquele ============
+  (function () {
+    var palco = document.getElementById('palco'); if (!palco) return;
+    var imgs = palco.querySelectorAll('img'), barras = palco.querySelectorAll('.barra i'), passos = document.querySelectorAll('.passo');
+    var rot = document.getElementById('palco-rot'), nomes = ['1 · Imprima', '2 · Risque', '3 · Monte'];
+    var atual = 0, timer = null, visivel = false, TEMPO = 2600;
+    function mostra(n) {
+      atual = n;
+      imgs.forEach(function (im, i) { im.classList.toggle('on', i === n); });
+      passos.forEach(function (p, i) { p.classList.toggle('on', i === n); });
+      barras.forEach(function (b, i) { b.classList.remove('ativo'); b.classList.toggle('feito', i < n); });
+      void palco.offsetWidth; barras[n].classList.add('ativo');
+      rot.textContent = nomes[n];
+    }
+    function roda() { clearTimeout(timer); if (!visivel) return; timer = setTimeout(function () { mostra((atual + 1) % 3); roda(); }, TEMPO); }
+    passos.forEach(function (p) { p.addEventListener('click', function () { mostra(+p.dataset.q); roda(); }); });
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { mostra(0); return; }
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { visivel = e[0].isIntersecting; if (visivel) { mostra(atual); roda(); } else clearTimeout(timer); }, { threshold: .35 }).observe(palco);
+    else { visivel = true; mostra(0); roda(); }
+  })();
+
+  // ============ LIGHTBOX (ver a página inteira) ============
+  (function () {
+    var lb = document.getElementById('lb'), img = document.getElementById('lb-img'), leg = document.getElementById('lb-leg');
+    function fechar() { lb.classList.remove('on'); document.body.style.overflow = ''; img.removeAttribute('src'); }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-zoom]'); if (!b) return;
+      e.preventDefault();
+      img.src = b.getAttribute('data-zoom'); img.alt = b.getAttribute('data-legenda') || '';
+      leg.textContent = (b.getAttribute('data-legenda') || '') + ' · arraste para ver tudo';
+      lb.classList.add('on'); document.body.style.overflow = 'hidden';
+      document.getElementById('lb-area').scrollTo(0, 0);
+    });
+    document.getElementById('lb-fechar').addEventListener('click', fechar);
+    lb.addEventListener('click', function (e) { if (e.target === lb || e.target.id === 'lb-area') fechar(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') fechar(); });
+  })();
+</script>
+</body>
+</html>

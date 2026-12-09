@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<!-- ============================================================
+     PÁGINA DE SAÍDA (back redirect da index).
+     NÃO colocar back redirect aqui: daria loop infinito.
+     Botão = checkout de saída de R$ 9,90 (entrega o completo: 500 moldes + 3 bônus). Link em window.CHECKOUT_SAIDA.
+     ============================================================ -->
+<!-- TROCAR-CASHFLOW: o mesmo script de rastreio da Cashflow da index (se o Heitor quiser rastrear a saída) -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Espera! 500 Moldes de Apliques por R$ 9,90</title>
+<meta name="theme-color" content="#D81B60">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2228%22 fill=%22%23D81B60%22/%3E%3Ccircle cx=%2232%22 cy=%2234%22 r=%2214%22 fill=%22%23FFE38A%22/%3E%3C/svg%3E">
+<script>
+  window.CHECKOUT_SAIDA = 'TROCAR-CHECKOUT-SAIDA';   // oferta de saída R$ 9,90 (Wiapy)
+</script>
+<!-- Pixel da Meta: vai pela Cashflow (regra da casa), não aqui -->
+<!-- UTMify: repasse das UTMs para o checkout -->
+<script src="https://cdn.utmify.com.br/scripts/utms/latest.js" data-utmify-prevent-xcod-sck data-utmify-prevent-subids async defer></script>
+
+<link rel="preload" as="font" type="font/woff2" href="fonts/fredoka-latin.woff2" crossorigin>
+<style>
+@font-face{font-family:'Fredoka';font-weight:300 700;font-display:swap;src:url(fonts/fredoka-latin.woff2) format("woff2")}
+@font-face{font-family:'Nunito';font-weight:400 900;font-display:swap;src:url(fonts/nunito-latin.woff2) format("woff2")}
+:root{--rosa:#D81B60;--rosa-esc:#A3124A;--rosa-cl:#FCE4EE;--amarelo:#FFD95A;--amarelo-cl:#FFF3C4;--verde:#1E9E5A;--verde-esc:#157A44;--verde-cl:#E6F5D8;
+  --tinta:#3B2330;--cinza:#76626C;--linha:#F0DCE3;--creme:#FFF8F0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Nunito',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;background:var(--creme);color:var(--tinta);line-height:1.55;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3{font-family:'Fredoka','Nunito',sans-serif}
+.alerta{background:var(--tinta);color:#fff;text-align:center;font-weight:800;font-size:14px;padding:11px 14px}
+.pisca{display:inline-block;animation:pisca 1s infinite}
+@keyframes pisca{50%{opacity:.25}}
+.hero{background:var(--rosa);padding:26px 16px 72px;text-align:center}
+.hero h1{font-size:36px;line-height:1.05;font-weight:700;color:#fff}.hero h1 span{display:block;color:var(--amarelo)}
+.hero p{margin:12px auto 0;max-width:480px;color:#FFE3EE;font-size:15.5px;font-weight:600}
+.wrap{max-width:520px;margin:-56px auto 0;padding:0 16px 34px}
+.card{position:relative;background:#fff;border:4px solid var(--rosa);border-radius:28px;padding:34px 20px 24px;text-align:center;box-shadow:0 12px 0 #F7B9CF,0 22px 44px rgba(163,18,74,.16)}
+.selo{position:absolute;top:-16px;left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--amarelo);color:var(--rosa-esc);font-family:'Fredoka',sans-serif;font-weight:700;font-size:14px;padding:5px 16px;border-radius:999px;box-shadow:0 4px 0 #E2B92C}
+.card h2{font-size:23px;line-height:1.15;font-weight:700}
+.mock{position:relative;height:178px;max-width:300px;margin:18px auto 4px}
+.mock .pg{position:absolute;width:40%;top:6px;border-radius:5px;border:3px solid #fff;box-shadow:0 8px 18px rgba(0,0,0,.18)}
+.mock .p1{left:4%;transform:rotate(-8deg)}.mock .p2{right:4%;transform:rotate(8deg)}.mock .p3{left:30%;top:0;z-index:2}
+.de{margin-top:14px;display:flex;justify-content:center;align-items:center;gap:10px;font-size:16px;color:var(--cinza);font-weight:700}
+.de s{color:var(--rosa)}
+.economize{background:var(--verde-cl);color:#2F6A12;font-weight:900;font-size:13px;padding:3px 10px;border-radius:999px}
+.preco{font-family:'Fredoka',sans-serif;font-size:68px;line-height:1;font-weight:700;color:var(--verde);margin-top:6px}
+.preco small{font-size:26px;vertical-align:22px;margin-right:4px}
+.avista{font-size:13.5px;color:var(--cinza);margin-top:4px;font-weight:700}
+.timer{margin:16px auto 0;background:var(--tinta);color:#fff;border-radius:14px;padding:10px 14px;font-size:14.5px;font-weight:700}
+.timer b{color:var(--amarelo);font-size:18px;font-variant-numeric:tabular-nums}
+.inclui{list-style:none;text-align:left;margin:20px 0 0;display:grid;gap:9px;font-size:15px}
+.inclui li{display:flex;gap:10px;align-items:flex-start}
+.ck{flex:0 0 22px;height:22px;border-radius:50%;background:#8CCB5E;color:#fff;font-size:13px;font-weight:900;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.tit-bonus{margin:20px 0 10px;font-weight:900;font-size:16px;color:var(--rosa)}
+.bgrade{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.bgrade figure{margin:0}.bgrade img{width:100%;filter:drop-shadow(0 6px 10px rgba(0,0,0,.22))}
+.bgrade figcaption{font-size:12px;line-height:1.3;color:var(--cinza);margin-top:6px;font-weight:700}
+.btn{display:block;margin-top:22px;background:var(--verde);color:#fff;text-decoration:none;font-family:'Fredoka',sans-serif;font-weight:600;font-size:20px;padding:18px 14px;border-radius:999px;box-shadow:0 6px 0 var(--verde-esc),0 14px 26px rgba(30,158,90,.3);animation:pulsa 1.6s infinite}
+@keyframes pulsa{50%{transform:scale(1.035)}}
+.selos{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 14px;margin-top:14px;font-size:12.5px;color:var(--cinza);font-weight:700}
+.garantia{display:flex;gap:14px;align-items:center;background:#fff;border:2px solid var(--linha);border-radius:20px;padding:18px;margin-top:22px}
+.escudo{flex:0 0 66px;height:66px;border-radius:50%;background:var(--amarelo);color:var(--rosa-esc);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;font-family:'Fredoka',sans-serif}
+.escudo b{font-size:28px;font-weight:700}.escudo span{font-size:11px;font-weight:600}
+.garantia h3{font-size:17px}.garantia p{font-size:14px;color:var(--cinza);margin-top:2px}
+.vitrine{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;margin:26px -16px 0;padding:6px 16px}
+.vitrine::-webkit-scrollbar{display:none}
+.vitrine figure{flex:0 0 190px;margin:0}.vitrine img{border-radius:6px;box-shadow:0 8px 18px rgba(59,35,48,.16)}
+.leg-vit{text-align:center;font-size:13px;color:var(--cinza);margin-top:10px;font-weight:700}
+footer{text-align:center;font-size:12px;color:#9A8890;padding:0 16px 30px}
+@media (prefers-reduced-motion:reduce){.btn,.pisca{animation:none}}
+</style>
+<script>document.addEventListener("DOMContentLoaded",function(){document.querySelectorAll("img").forEach(function(i){i.addEventListener("error",function(){i.style.display="none"})})});</script>
+</head>
+<body>
+
+<div class="alerta"><span class="pisca">⚠️</span> Não feche esta página ou você perde o desconto</div>
+
+<div class="hero">
+  <h1>Espera! <span>Não vá embora ainda</span></h1>
+  <p>Antes de sair, liberamos o material completo <b>por menos</b>. Esse valor não aparece em nenhum outro lugar do site e some quando você fechar esta página.</p>
+</div>
+
+<div class="wrap">
+  <div class="card">
+    <span class="selo">Oferta exclusiva de saída</span>
+    <h2>500 Moldes de Apliques em Pasta Americana<br>+ os 3 bônus</h2>
+    <div class="mock">
+      <img class="pg p1" src="img/paginas/urso-f.webp" width="520" height="736" alt="">
+      <img class="pg p2" src="img/paginas/leao-m.webp" width="520" height="736" alt="">
+      <img class="pg p3" src="img/paginas/leao-f.webp" width="520" height="736" alt="Páginas reais do material">
+    </div>
+    <div class="de"><s>R$ 27,90</s><span class="economize">Economize R$ 18</span></div>
+    <div class="preco"><small>R$</small>9,90</div>
+    <p class="avista">pagamento único · acesso na hora</p>
+
+    <div class="timer">⏱ Esta oferta expira em: <b id="relogio">10:00</b></div>
+
+    <ul class="inclui">
+      <li><span class="ck">✓</span><span>Os <b>500 moldes completos</b> em 51 temas: bichinhos, menina, menino, personagens, bebê, datas e ocasiões</span></li>
+      <li><span class="ck">✓</span><span>A ficha colorida de cada personagem, com as peças, as cores e a montagem</span></li>
+      <li><span class="ck">✓</span><span>Cada molde em 2 tamanhos: bolo (10 cm) e docinho (3,5 cm)</span></li>
+      <li><span class="ck">✓</span><span>Letras, números e formas pro nome e a idade</span></li>
+      <li><span class="ck">✓</span><span>PDF pra imprimir em A4, na hora</span></li>
+    </ul>
+
+    <div class="tit-bonus">🎁 Os 3 bônus continuam inclusos</div>
+    <div class="bgrade">
+      <figure><img src="img/bonus/bonus-1.webp" width="640" height="800" alt="Capa do bônus Tabela de Cores Prontas"><figcaption>Tabela de Cores Prontas</figcaption></figure>
+      <figure><img src="img/bonus/bonus-2.webp" width="640" height="800" alt="Capa do bônus Pasta de Leite em Pó Que Não Racha"><figcaption>Pasta de Leite Que Não Racha</figcaption></figure>
+      <figure><img src="img/bonus/bonus-3.webp" width="640" height="800" alt="Capa do bônus Cronograma da Festa"><figcaption>Cronograma da Festa</figcaption></figure>
+    </div>
+
+    <a href="#" class="btn ir-checkout">QUERO TUDO POR R$ 9,90</a>
+    <div class="selos"><span>🔒 Compra segura</span><span>⚡ Entrega imediata</span><span>🛡️ Risco zero</span></div>
+  </div>
+
+  <div class="garantia">
+    <div class="escudo"><b>7</b><span>dias</span></div>
+    <div>
+      <h3>O risco continua sendo nosso</h3>
+      <p>Baixe, imprima e teste os moldes. Se em 7 dias achar que não era pra você, o valor volta inteiro.</p>
+    </div>
+  </div>
+  <div class="vitrine" id="vitrine">
+    <figure><img src="img/paginas/leao-f.webp" width="520" height="736" alt="Página real do material" loading="lazy"></figure>
+    <figure><img src="img/paginas/leao-m.webp" width="520" height="736" alt="Página real do material" loading="lazy"></figure>
+    <figure><img src="img/paginas/vaca-f.webp" width="520" height="736" alt="Página real do material" loading="lazy"></figure>
+    <figure><img src="img/paginas/vaca-m.webp" width="520" height="736" alt="Página real do material" loading="lazy"></figure>
+    <figure><img src="img/paginas/urso-f.webp" width="520" height="736" alt="Página real do material" loading="lazy"></figure>
+    <figure><img src="img/paginas/urso-m.webp" width="520" height="736" alt="Página real do material" loading="lazy"></figure>
+    <figure><img src="img/paginas/baleia-f.webp" width="520" height="736" alt="Página real do material" loading="lazy"></figure>
+    <figure><img src="img/paginas/baleia-m.webp" width="520" height="736" alt="Página real do material" loading="lazy"></figure>
+    <figure aria-hidden="true"><img src="img/paginas/leao-f.webp" width="520" height="736" alt="" loading="lazy"></figure>
+    <figure aria-hidden="true"><img src="img/paginas/leao-m.webp" width="520" height="736" alt="" loading="lazy"></figure>
+    <figure aria-hidden="true"><img src="img/paginas/vaca-f.webp" width="520" height="736" alt="" loading="lazy"></figure>
+    <figure aria-hidden="true"><img src="img/paginas/vaca-m.webp" width="520" height="736" alt="" loading="lazy"></figure>
+    <figure aria-hidden="true"><img src="img/paginas/urso-f.webp" width="520" height="736" alt="" loading="lazy"></figure>
+    <figure aria-hidden="true"><img src="img/paginas/urso-m.webp" width="520" height="736" alt="" loading="lazy"></figure>
+    <figure aria-hidden="true"><img src="img/paginas/baleia-f.webp" width="520" height="736" alt="" loading="lazy"></figure>
+    <figure aria-hidden="true"><img src="img/paginas/baleia-m.webp" width="520" height="736" alt="" loading="lazy"></figure>
+  </div>
+  <p class="leg-vit">Páginas reais do material: a ficha e o molde de cada personagem</p>
+</div>
+
+<footer>Material digital de uso pessoal. A reprodução ou revenda dos arquivos não é autorizada.</footer>
+
+<script>
+  // botão: link de saída + UTMs da URL
+  (function () {
+    var q = new URLSearchParams(location.search), link = window.CHECKOUT_SAIDA;
+    document.querySelectorAll('.ir-checkout').forEach(function (a) {
+      if (!/^https?:/.test(link)) { a.addEventListener('click', function (e) { e.preventDefault(); alert('Link de checkout ainda não configurado (topo do promo.html).'); }); return; }
+      var u = new URL(link);
+      q.forEach(function (v, k) { if (!u.searchParams.has(k)) u.searchParams.set(k, v); });
+      a.href = u.toString();
+    });
+  })();
+  // vitrine deslizando sozinha (mesma mecânica das outras páginas de saída)
+  (function () {
+    var t = document.getElementById('vitrine'), arr = false, ac = 0;
+    if (!t || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    function q() { if (!arr) { ac += 0.4; if (ac >= 1) { var p = Math.floor(ac); ac -= p; t.scrollLeft += p; } if (t.scrollLeft >= t.scrollWidth / 2) t.scrollLeft -= t.scrollWidth / 2; } requestAnimationFrame(q); }
+    ['pointerdown', 'touchstart'].forEach(function (e) { t.addEventListener(e, function () { arr = true; }, { passive: true }); });
+    ['pointerup', 'pointercancel', 'touchend', 'touchcancel', 'mouseleave'].forEach(function (e) { t.addEventListener(e, function () { arr = false; }, { passive: true }); });
+    requestAnimationFrame(q);
+  })();
+  // contagem de 10 min (trava em 00:00, a oferta não some)
+  (function () {
+    var el = document.getElementById('relogio'), resta = 600;
+    setInterval(function () {
+      if (resta > 0) resta--;
+      el.textContent = String(Math.floor(resta / 60)).padStart(2, '0') + ':' + String(resta % 60).padStart(2, '0');
+    }, 1000);
+  })();
+</script>
+</body>
+</html>
